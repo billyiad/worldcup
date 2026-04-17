@@ -1,0 +1,14 @@
+                                      Table "public.games"
+   Column    |       Type        | Collation | Nullable |                Default                 
+-------------+-------------------+-----------+----------+----------------------------------------
+ game_id     | integer           |           | not null | nextval('games_game_id_seq'::regclass)
+ year        | integer           |           |          | 
+ round       | character varying |           |          | 
+ winner_id   | integer           |           |          | 
+ opponent_id | integer           |           |          | 
+Indexes:
+    "games_pkey" PRIMARY KEY, btree (game_id)
+Foreign-key constraints:
+    "opponent_id" FOREIGN KEY (opponent_id) REFERENCES teams(team_id)
+    "winner_id" FOREIGN KEY (winner_id) REFERENCES teams(team_id)
+
